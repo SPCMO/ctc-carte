@@ -1,0 +1,6 @@
+admin.html
+_test/
+*.log
+BRIEF_CLAUDE_CODE.md
+.claude/
+.env

@@ -1,0 +1,49 @@
+{
+  "club": "Carcassonne Trail Club (CTC)",
+  "mis_a_jour": "2026-12-13",
+  "lienPlan": "",
+  "lieux": [
+    {
+      "id": "paicherou",
+      "nom": "Parking du Païcherou",
+      "description": "Carcassonne, avenue des Berges de l'Aude. Position approximative : à ajuster.",
+      "lat": 43.20715,
+      "lng": 2.34432
+    },
+    {
+      "id": "mayrevieille",
+      "nom": "Stade Mayrevielle",
+      "description": "Carcassonne, route de Limoux (D 6161). Position approximative : à ajuster.",
+      "lat": 43.2028,
+      "lng": 2.33468
+    },
+    {
+      "id": "pont-avenir",
+      "nom": "Pont de l'Avenir",
+      "description": "Carcassonne, boulevard Paul Sabatier, au bord de l'Aude. Position approximative : à ajuster.",
+      "lat": 43.21621,
+      "lng": 2.36144
+    },
+    {
+      "id": "floure",
+      "nom": "Floure",
+      "description": "Centre du village. Point de rendez-vous exact à préciser.",
+      "lat": 43.184,
+      "lng": 2.48911
+    },
+    {
+      "id": "barbaira",
+      "nom": "Barbaira",
+      "description": "Parking du Moulin, place du 14 Juillet. Position approximative : à ajuster.",
+      "lat": 43.18587,
+      "lng": 2.51115
+    },
+    {
+      "id": "cabrespine",
+      "nom": "Cabrespine",
+      "description": "Parking de l'Espace Maguelon, rue du Bousquet. Point de rendez-vous exact à préciser.",
+      "lat": 43.36400,
+      "lng": 2.45724
+    }
+  ]
+}

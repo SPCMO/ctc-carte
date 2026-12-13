@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTC – Lieux de rendez-vous</title>
+<meta name="description" content="Carte des lieux de rendez-vous du Carcassonne Trail Club.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <div>
+      <h1>Carcassonne Trail Club</h1>
+      <p>Lieux de rendez-vous</p>
+    </div>
+  </div>
+  <a id="plan" class="btn" hidden target="_blank" rel="noopener noreferrer">Plan d'entraînement</a>
+</header>
+
+<main class="layout">
+  <div id="map" role="application" aria-label="Carte des lieux de rendez-vous"></div>
+  <aside class="side" aria-label="Liste des lieux">
+    <h2>Lieux de rendez-vous</h2>
+    <ol id="list"></ol>
+    <p id="msg" role="status"></p>
+  </aside>
+</main>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+(function () {
+  'use strict';
+  var map = L.map('map').setView([43.21, 2.35], 10);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+
+  var list = document.getElementById('list');
+  var msg = document.getElementById('msg');
+  var markers = [];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function icon(n) {
+    var div = el('div', 'pin');
+    div.appendChild(el('span', '', String(n)));
+    return L.divIcon({ html: div, className: '', iconSize: [30, 30], iconAnchor: [4, 30], popupAnchor: [11, -30] });
+  }
+
+  function popupFor(p) {
+    var box = el('div', 'popup');
+    box.appendChild(el('h3', '', p.nom));
+    if (p.description) box.appendChild(el('p', '', p.description));
+    var acts = el('div', 'acts');
+    var g = el('a', 'btn', 'Itinéraire (Maps)');
+    g.href = 'https://www.google.com/maps/dir/?api=1&destination=' + p.lat + ',' + p.lng;
+    var w = el('a', 'btn ghost', 'Waze');
+    w.href = 'https://waze.com/ul?ll=' + p.lat + ',' + p.lng + '&navigate=yes';
+    w.style.color = '#0a545d';
+    [g, w].forEach(function (a) { a.target = '_blank'; a.rel = 'noopener noreferrer'; acts.appendChild(a); });
+    box.appendChild(acts);
+    return box;
+  }
+
+  function select(i) {
+    markers.forEach(function (m, k) {
+      var b = list.children[k].firstChild;
+      if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+    var m = markers[i];
+    map.setView(m.getLatLng(), Math.max(map.getZoom(), 13));
+    m.openPopup();
+    document.getElementById('map').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  fetch('lieux.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      var lieux = (data.lieux || []).filter(function (p) {
+        return p && typeof p.lat === 'number' && typeof p.lng === 'number' && p.nom;
+      });
+      if (!lieux.length) { msg.textContent = 'Aucun lieu pour le moment.'; return; }
+      lieux.forEach(function (p, i) {
+        var m = L.marker([p.lat, p.lng], { icon: icon(i + 1), title: p.nom, keyboard: true }).addTo(map);
+        m.bindPopup(popupFor(p));
+        markers.push(m);
+        var li = el('li');
+        var b = el('button');
+        b.type = 'button';
+        b.appendChild(el('span', 'num', String(i + 1)));
+        var txt = el('span');
+        txt.appendChild(el('span', 't', p.nom));
+        if (p.description) { txt.appendChild(el('br')); txt.appendChild(el('span', 'd', p.description)); }
+        b.appendChild(txt);
+        b.addEventListener('click', function () { select(i); });
+        li.appendChild(b);
+        list.appendChild(li);
+      });
+      map.fitBounds(L.featureGroup(markers).getBounds().pad(0.15));
+      if (typeof data.lienPlan === 'string' && /^https:\/\//.test(data.lienPlan)) {
+        var a = document.getElementById('plan');
+        a.href = data.lienPlan;
+        a.hidden = false;
+      }
+    })
+    .catch(function () {
+      msg.textContent = 'Impossible de charger les lieux pour le moment. Réessaie plus tard.';
+    });
+})();
+</script>
+</body>
+</html>
