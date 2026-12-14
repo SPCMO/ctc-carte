@@ -1,49 +1,56 @@
 {
   "club": "Carcassonne Trail Club (CTC)",
-  "mis_a_jour": "2026-12-13",
+  "mis_a_jour": "2026-12-14",
   "lienPlan": "",
   "lieux": [
     {
       "id": "paicherou",
       "nom": "Parking du Païcherou",
-      "description": "Carcassonne, avenue des Berges de l'Aude. Position approximative : à ajuster.",
-      "lat": 43.20715,
-      "lng": 2.34432
+      "description": "Carcassonne, avenue des Berges de l'Aude.",
+      "lat": 43.20614,
+      "lng": 2.34766
     },
     {
       "id": "mayrevieille",
       "nom": "Stade Mayrevielle",
-      "description": "Carcassonne, route de Limoux (D 6161). Position approximative : à ajuster.",
-      "lat": 43.2028,
-      "lng": 2.33468
+      "description": "RDV au fond du stade",
+      "lat": 43.20117,
+      "lng": 2.33232
     },
     {
       "id": "pont-avenir",
       "nom": "Pont de l'Avenir",
-      "description": "Carcassonne, boulevard Paul Sabatier, au bord de l'Aude. Position approximative : à ajuster.",
-      "lat": 43.21621,
-      "lng": 2.36144
+      "description": "RDV du jeudi midi",
+      "lat": 43.216,
+      "lng": 2.36203
     },
     {
       "id": "floure",
       "nom": "Floure",
-      "description": "Centre du village. Point de rendez-vous exact à préciser.",
-      "lat": 43.184,
-      "lng": 2.48911
+      "description": "Parking en contre bas de la route après le passage de l'A61",
+      "lat": 43.17642,
+      "lng": 2.48991
     },
     {
       "id": "barbaira",
       "nom": "Barbaira",
-      "description": "Parking du Moulin, place du 14 Juillet. Position approximative : à ajuster.",
-      "lat": 43.18587,
-      "lng": 2.51115
+      "description": "Parking en face du départ des sentiers.\nAttention peu de places disponibles",
+      "lat": 43.17234,
+      "lng": 2.51237
     },
     {
       "id": "cabrespine",
       "nom": "Cabrespine",
-      "description": "Parking de l'Espace Maguelon, rue du Bousquet. Point de rendez-vous exact à préciser.",
-      "lat": 43.36400,
-      "lng": 2.45724
+      "description": "Parking des jardins",
+      "lat": 43.36209,
+      "lng": 2.46076
+    },
+    {
+      "id": "nouveau-lieu",
+      "nom": "Cavayère",
+      "description": "Lac de la Cavayère",
+      "lat": 43.1827,
+      "lng": 2.41474
     }
   ]
 }
